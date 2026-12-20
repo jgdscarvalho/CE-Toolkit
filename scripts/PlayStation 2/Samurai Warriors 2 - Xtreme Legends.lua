@@ -212,18 +212,19 @@ local function create_skill_records(officer_address, parent_header)
          local skill_array_entry = AddressList.createMemoryRecord()
 
          skill_array_entry.Parent = skills_header
-         skill_array_entry.Description = "Skills as Array[40]"
-         skill_array_entry.Address = address
-         skill_array_entry.VarType = vtByteArray
          skill_array_entry.DisplayAsChild = true
+         skill_array_entry.Address = address
+         skill_array_entry.Description = "Skills as Array[40]"
+         skill_array_entry.VarType = vtByteArray
+         skill_array_entry.Aob.Size = 40
          skill_array_entry.ShowAsHex = true
       end
 
       local entry = AddressList.createMemoryRecord()
 
       entry.Parent = skills_header
-      entry.Description = skills_struct[i]
       entry.Address = address
+      entry.Description = skills_struct[i]
       entry.VarType = vtByte
 
       -- Set the description color based on skill category, to match in-game colors.
@@ -249,18 +250,18 @@ local function create_special_skill_records(officer_address, parent_header)
    local entry = AddressList.createMemoryRecord()
 
    entry.Parent = parent_header
-   entry.Description = "Self Skill"
-   entry.Address = officer_address + 201
-   entry.VarType = vtByte
    entry.DisplayAsChild = true
+   entry.Address = officer_address + 201
+   entry.Description = "Self Skill"
+   entry.VarType = vtByte
 
    local entry = AddressList.createMemoryRecord()
 
    entry.Parent = parent_header
-   entry.Description = "S. Skills (Bitmask)"
-   entry.Address = officer_address + 204 -- Offest 202 and 203 were ignored since looks like they are padding.
-   entry.VarType = vtDword
    entry.DisplayAsChild = true
+   entry.Address = officer_address + 204 -- Offest 202 and 203 were ignored since looks like they are padding.
+   entry.Description = "S. Skills (Bitmask)"
+   entry.VarType = vtDword
    entry.ShowAsHex = true
 end
 
@@ -273,43 +274,49 @@ end
 local function create_weapon_records(base_address, parent_header)
    local weapons_header = AddressList.createMemoryRecord()
 
-   weapons_header.Description = "Weapons"
    weapons_header.IsGroupHeader = true
    weapons_header.Parent = parent_header
+   weapons_header.Description = "Weapons"
    weapons_header.DisplayAsChild = true
 
    local weapon_struct = { -- Size: 19 bytes.
 
       -- Weapon identifier.
       --
-      ----------------------------------------------------------------------------------------------------------------------------------------------
-      -- Yukimura Sanada            | 000: Cross Spear          | 001: Lunar Spear          | 002: Crimson Fang         | 003: Dragon's Tail
-      -- Keiji Maeda                | 004: Double Pike          | 005: Snake Tongue         | 006: Ogre Horn            | 007: Divine Mandible
-      -- Nobunaga Oda               | 008: King's Sword         | 009: King's Rage          | 010: Demon's Slayer       | 011: Demon Regalla
-      -- Mistuhide Akechi           | 012: Katana               | 013: Masterpiece          | 014: Hallowed Edge        | 015: Gilded Talon
-      -- Kenshin Uesugi             | 016: Spiked Blade         | 017: Seven Spirits        | 018: Barbed Fang          | 019: Frozen Flame
-      -- Oichi                      | 020: Cup & Ball           | 021: Cup & Stone          | 022: Cup & Iron           | 023: Cup & Gold
-      -- Okuni                      | 024: Umbrella             | 025: Dance Parasol        | 026: Scomed Moon          | 027: Raging Sun
-      -- Magoichi Saika             | 028: Musket               | 029: Silver Trigger       | 030: Thunder Thrower      | 031: Marksman's Pride
-      -- Shingen Takeda             | 032: War Fan              | 033: Takeda Fan           | 034: Pressed Element      | 035: Heaven's Sign
-      -- Masamune Date              | 036: Blade & Pistol       | 037: Edge & Powder        | 038: Metal & Fire         | 039: Manhunters
-      -- Nō                         | 040: Hand Claw            | 041: Spider Sting         | 042: Scorpion Tail        | 043: Delicious Venom
-      -- Hanzō Hattori              | 044: Scythe               | 045: Flash Cutter         | 046: Shadow Fang          | 047: Chained Dragon
-      -- Ranmaru Mori               | 048: Long Sword           | 049: Brave Metal          | 050: Storm Blade          | 051: Iron Vengeance
-      -- Hideyoshi Toyotomi         | 052: Triple Staff         | 053: Painful Triad        | 054: Monster Bones        | 055: Simian Sansetsu
-      -- Tadakatsu Honda            | 056: Great Spear          | 057: Tiger Slayer         | 058: War Trident          | 059: Tonbo-giri
-      -- Ina                        | 060: Long Bow             | 061: Bladed Bow           | 062: Wind Rider           | 063: Colled Viper
-      -- Ieyasu Tokugawa            | 064: Cannon Spear         | 065: Fuse Pike            | 066: Boom Blade           | 067: Quake Maker
-      -- Mitsunari Ishida           | 068: Folding Fan          | 069: Fuji's Grace         | 070: Open Valor           | 071: Golden Frill
-      -- Nagamasa Azai              | 072: Lance                | 073: Knight's Staff       | 074: Impaler              | 075: King's Honor
-      -- Sakon Shima                | 076: Broadsword           | 077: Machete              | 078: Body Cleaver         | 079: Wrecking Blade
-      -- Yoshihiro Shimazu          | 080: War Hammer           | 081: Giant's Mallet       | 082: Bone Grinder         | 083: Beast Crusher
-      -- Ginchiyo Tachibana         | 084: Serrate Blade        | 085: Lighting Sword       | 086: Thunder's Roar       | 087: Heaven's Bite
-      -- Kanetsugu Naoe             | 088: Sword & Charms       | 089: Metal & Magic        | 090: Sacred Arms          | 091: Evil's Bane
-      -- Nene                       | 092: Flying Swords        | 093: Kunoichi Blades      | 094: Tempered Windg       | 095: Devil Feathers
-      -- Kotarō Fūma                | 096: Gauntlet             | 097: Chaos Guards         | 098: Demon Claws          | 099: Thorns of Peril
-      -- Musashi Miyamoto           | 100: Twin Blades          | 101: Rage & Desire        | 102: Skill & Finesse      | 103: Mastery & Vision
-      ----------------------------------------------------------------------------------------------------------------------------------------------
+      --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      -- Yukimura Sanada            | XXX: Cross Spear          | XXX: Lunar Spear          | XXX: Crimson Fang         | XXX: Dragon's Tail
+      -- Keiji Maeda                | XXX: Double Pike          | XXX: Snake Tongue         | XXX: Ogre Horn            | XXX: Divine Mandible
+      -- Nobunaga Oda               | XXX: King's Sword         | XXX: King's Rage          | XXX: Demon's Slayer       | XXX: Demon Regalla
+      -- Mistuhide Akechi           | XXX: Katana               | XXX: Masterpiece          | XXX: Hallowed Edge        | XXX: Gilded Talon
+      -- Kenshin Uesugi             | XXX: Spiked Blade         | XXX: Seven Spirits        | XXX: Barbed Fang          | XXX: Frozen Flame
+      -- Oichi                      | XXX: Cup & Ball           | XXX: Cup & Stone          | XXX: Cup & Iron           | XXX: Cup & Gold
+      -- Okuni                      | XXX: Umbrella             | XXX: Dance Parasol        | XXX: Scomed Moon          | XXX: Raging Sun
+      -- Magoichi Saika             | XXX: Musket               | XXX: Silver Trigger       | XXX: Thunder Thrower      | XXX: Marksman's Pride
+      -- Shingen Takeda             | XXX: War Fan              | XXX: Takeda Fan           | XXX: Pressed Element      | XXX: Heaven's Sign
+      -- Masamune Date              | XXX: Blade & Pistol       | XXX: Edge & Powder        | XXX: Metal & Fire         | XXX: Manhunters
+      -- Nō                         | XXX: Hand Claw            | XXX: Spider Sting         | XXX: Scorpion Tail        | XXX: Delicious Venom
+      -- Hanzō Hattori              | XXX: Scythe               | XXX: Flash Cutter         | XXX: Shadow Fang          | XXX: Chained Dragon
+      -- Ranmaru Mori               | XXX: Long Sword           | XXX: Brave Metal          | XXX: Storm Blade          | XXX: Iron Vengeance
+      -- Hideyoshi Toyotomi         | XXX: Triple Staff         | XXX: Painful Triad        | XXX: Monster Bones        | XXX: Simian Sansetsu
+      -- Tadakatsu Honda            | XXX: Great Spear          | XXX: Tiger Slayer         | XXX: War Trident          | XXX: Tonbo-giri
+      -- Ina                        | XXX: Long Bow             | XXX: Bladed Bow           | XXX: Wind Rider           | XXX: Colled Viper
+      -- Ieyasu Tokugawa            | XXX: Cannon Spear         | XXX: Fuse Pike            | XXX: Boom Blade           | XXX: Quake Maker
+      -- Mitsunari Ishida           | XXX: Folding Fan          | XXX: Fuji's Grace         | XXX: Open Valor           | XXX: Golden Frill
+      -- Nagamasa Azai              | XXX: Lance                | XXX: Knight's Staff       | XXX: Impaler              | XXX: King's Honor
+      -- Sakon Shima                | XXX: Broadsword           | XXX: Machete              | XXX: Body Cleaver         | XXX: Wrecking Blade
+      -- Yoshihiro Shimazu          | XXX: War Hammer           | XXX: Giant's Mallet       | XXX: Bone Grinder         | XXX: Beast Crusher
+      -- Ginchiyo Tachibana         | XXX: Serrate Blade        | XXX: Lighting Sword       | XXX: Thunder's Roar       | XXX: Heaven's Bite
+      -- Kanetsugu Naoe             | XXX: Sword & Charms       | XXX: Metal & Magic        | XXX: Sacred Arms          | XXX: Evil's Bane
+      -- Nene                       | XXX: Flying Swords        | XXX: Kunoichi Blades      | XXX: Tempered Windg       | XXX: Devil Feathers
+      -- Kotarō Fūma                | XXX: Gauntlet             | XXX: Chaos Guards         | XXX: Demon Claws          | XXX: Thorns of Peril
+      -- Musashi Miyamoto           | 125: Twin Blades          | 126: Rage & Desire        | 127: Skill & Finesse      | 128: Mastery & Vision     | 129: Courage & Conviction
+      -- Toshiie Maeda              | 130: Training Blades      | 131: Strength & Loyalty   | 132: Valor & Trust        | 133: Dragon's Bite        | 134: Katsuie's Pride
+      -- Motochika Chōsokabe        | 135: Shamisen             | 136: Tsugaru-jamisen      | 137: Silken Strings       | 138: Golden Ginkgo        | 139: Faltal Echo
+      -- Gracia                     | 140: Bracelet             | 141: Emerald Brace        | 142: Exalted Beauty       | 143: Sacred Grace         | 144: Divine Mercy  
+      -- Yoshimoto Imagawa          | 145: Cloth Kemari         | 146: Leather Kemari       | 147: Silk Kemari          | 148: Noble Kemari         | 149: Elite Kemari
+      -- Kojirō Sasaki              | 150: Nodachi              | 151: Drying Pole          | 152: Blade of Ganryū      | 153: Deathly Shadow       | 152: Eternal Sleep
+      -- Katsuie Shibata            | 155: Twin Axes            | 156: Black Whirlwind      | 157: Land and Sky         | 158: Heaven and Earth     | 159: Epoch Makers
+      --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
       --
       -- Size: 1 byte.
       "Identifier",
@@ -392,10 +399,11 @@ local function create_weapon_records(base_address, parent_header)
             local weapon_array_entry = AddressList.createMemoryRecord()
 
             weapon_array_entry.Parent = weapon_header
-            weapon_array_entry.Description = "Boosts as Array[18]"
-            weapon_array_entry.Address = address
-            weapon_array_entry.VarType = vtByteArray
             weapon_array_entry.DisplayAsChild = true
+            weapon_array_entry.Address = address
+            weapon_array_entry.Description = "Boosts as Array[18]"
+            weapon_array_entry.VarType = vtByteArray
+            weapon_array_entry.Aob.Size = 18
             weapon_array_entry.ShowAsHex = true
          end
 
