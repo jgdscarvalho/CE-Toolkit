@@ -303,18 +303,19 @@ local function create_weapon_records(base_address, parent_header)
 
       -- An array of 8 bytes, each 1 byte containing the type of attribute boost for that slot, following:
       --
-      --    00: Life;
-      --    01: Musou;
-      --    02: Attack:
-      --    03: Defense;
-      --    04: Ride;
-      --    05: Speed;
-      --    06: Dexterity;
-      --    07: Luck;
-      --    08: Musou Charge;
-      --    09: Range;
-      --    0A: Empty;
-      --    Any other value placed become 0A, empty slot.
+      --    00 | Life
+      --    01 | Musou
+      --    02 | Attack:
+      --    03 | Defense
+      --    04 | Ride
+      --    05 | Speed
+      --    06 | Dexterity
+      --    07 | Luck
+      --    08 | Musou Charge
+      --    09 | Range
+      --    0A | Empty
+      --
+      -- Any other value placed become 0A, empty slot.
       --
       -- Size: 8 bytes (1 * 8).
       "Slot 1: Type",
