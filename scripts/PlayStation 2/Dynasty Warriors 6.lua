@@ -19,6 +19,8 @@ local colors = {
     ORANGE        = 255 + (128 * 256) + (  0 * 65536), -- R: 255 | G: 128 | B:   0
     LIGHT_GREEN   = 128 + (255 * 256) + (128 * 65536), -- R: 128 | G: 255 | B: 128
     BLUE          = 128 + (128 * 256) + (255 * 65536), -- R: 128 | G: 128 | B: 255
+    YELLOW        = 255 + (255 * 256) + (  0 * 65536), -- R: 255 | G: 255 | B:   0
+    CYAN          = 128 + (255 * 256) + (255 * 65536), -- R: 128 | G: 255 | B: 255
 }
 
 ------------------------------------------------------------------------------------------------------------------------
@@ -90,18 +92,20 @@ local function create_character_records(parent_header, character_address, charac
 
    local leading_struct = { -- Size: 16 bytes.
 
-      -- Unknown.
+      -- Unknown, I have no idea for what is this memomy.
       --
       -- Size: 4 bytes.
       "???",
+
       -- Unknown, but for some reason only Xiahou Dun has it, with the value of 08 00 00 00.
       --
       -- Size: 4 bytes.
       "???",
+      
       -- A pointer to the character's skills table.
       --
-      -- This table stores the character's learned skills as a bitmask,
-      -- where each bit represents a specific skill state.
+      -- This table stores the character's learned skills as a bitmask, where each bit represents a specific skill
+      -- state.
       --
       -- A character can have up to 49 skills in total.
       -- Since the skill layout differs between characters, this script does not document each individual skill entry.
@@ -141,8 +145,7 @@ local function create_character_records(parent_header, character_address, charac
    weapons_header.Parent = character_header
    weapons_header.DisplayAsChild = true
    weapons_header.Color = colors.SOFT_RED
-
-   
+  
    local weapon_struct = { -- Size: 128 bytes.
 
       -- Weapon identifier.
@@ -151,9 +154,9 @@ local function create_character_records(parent_header, character_address, charac
       --
       -- Weapons are instead categorized into three distinct weapon classes:
       --
-      --    Standard: Attack range increases.
-      --    Strength: Attack power increases.
-      --    Skill: Attack speed increases.
+      --    Standard | Attack range increases.
+      --    Strength | Attack power increases.
+      --    Skill    | Attack speed increases.
       --
       -- The weapon class is intrinsically tied to the weapon identifier.
       --
@@ -228,10 +231,10 @@ local function create_character_records(parent_header, character_address, charac
       --
       -- The attribute data is stored in 4 bytes:
       --
-      --    Byte 0: Primary attribute bitmask.
-      --    Byte 1: Secondary attribute bitmask.
-      --    Byte 2: Padding (always 00).
-      --    Byte 3: Padding (always 00).
+      --    Byte 0 | Primary attribute bitmask.
+      --    Byte 1 | Secondary attribute bitmask.
+      --    Byte 2 | Padding (always 00).
+      --    Byte 3 | Padding (always 00).
       --
       -- Each bit represents an attribute flag.
       --
@@ -293,7 +296,47 @@ local function create_character_records(parent_header, character_address, charac
       --
       -- Also the identifier is coincidently is equals to the index of the character in the memory, following:
       --
-      -- 41: Yue Ying
+      --     0 | Xiahou Dun
+      --     1 | Dian Wei
+      --     2 | Sima Yi
+      --     3 | Zhang Liao
+      --     4 | Cao Cao
+      --     5 | Zhou Yu
+      --     6 | Lu Xun
+      --     7 | Sun Shang Xiang
+      --     8 | Gan Ning
+      --     9 | Sun Jian
+      --    10 | Zhao Yun
+      --    11 | Guan Yu
+      --    12 | Zhang Fei
+      --    13 | Zhuge Liang
+      --    14 | Liu Bei
+      --    15 | Diao Chan
+      --    16 | Lu Bu
+      --    17 | Xu Zhu
+      --    18 | Xiahou Yuan
+      --    19 | Xu Huang
+      --    20 | Zhang He
+      --    21 | Cao Ren
+      --    22 | Cao Pi
+      --    23 | Taishi Ci
+      --    24 | Lu Meng
+      --    25 | Huang Gai
+      --    26 | Zhou Tai
+      --    27 | Ling Tong
+      --    28 | Sun Ce
+      --    29 | Sun Quan
+      --    30 | Ma Chao
+      --    31 | Huang Zhong
+      --    32 | Wei Wan
+      --    33 | Guan Ping
+      --    34 | Pang Tong
+      --    35 | Dong Zhuo
+      --    36 | Yuan Shao
+      --    37 | Zhang Jiao
+      --    38 | Zheng Ji
+      --    39 | Xiao Qiao
+      --    40 | Yue Ying
       --
       -- Any value outside this table makes the character loses all the growth bonus by leveling.
       --
@@ -305,8 +348,8 @@ local function create_character_records(parent_header, character_address, charac
       -- In Dynasty Warriors 6 the character can have two outfits, the default one and another unlocking by level,
       -- following:
       --
-      --    0: Default outfit.
-      --    1: Secondary outfit.
+      --    0 | Default
+      --    1 | Secondary
       --
       -- Any value other than that the game loads the default outfit.
       --
@@ -344,8 +387,8 @@ local function create_character_records(parent_header, character_address, charac
 
       -- Boolean value that unlocks the character, following:
       --
-      --    0: The character is locked.
-      --    1: The character is unlocked.
+      --    0 | Locked
+      --    1 | Unlocked
       --
       -- Size: 4 bytes.
       "Is Unlocked",
