@@ -215,6 +215,7 @@ local function create_skill_records(officer_address, parent_header)
             skill_array_entry.Description = "Skills as Array[40]"
             skill_array_entry.Address = address
             skill_array_entry.VarType = vtByteArray
+            skill_array_entry.Aob.Size = 40
             skill_array_entry.DisplayAsChild = true
             skill_array_entry.ShowAsHex = true
         end
@@ -370,6 +371,7 @@ local function create_weapon_records(base_address, parent_header)
                 weapon_array_entry.Description = "Boosts as Array[18]"
                 weapon_array_entry.Address = address
                 weapon_array_entry.VarType = vtByteArray
+                weapon_array_entry.Aob.Size = 18
                 weapon_array_entry.DisplayAsChild = true
                 weapon_array_entry.ShowAsHex = true
             end
