@@ -284,31 +284,31 @@ local function create_weapon_records(base_address, parent_header)
       -- Weapon identifier.
       --
       --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-      -- Yukimura Sanada            | XXX: Cross Spear          | XXX: Lunar Spear          | XXX: Crimson Fang         | XXX: Dragon's Tail
-      -- Keiji Maeda                | XXX: Double Pike          | XXX: Snake Tongue         | XXX: Ogre Horn            | XXX: Divine Mandible
-      -- Nobunaga Oda               | XXX: King's Sword         | XXX: King's Rage          | XXX: Demon's Slayer       | XXX: Demon Regalla
-      -- Mistuhide Akechi           | XXX: Katana               | XXX: Masterpiece          | XXX: Hallowed Edge        | XXX: Gilded Talon
-      -- Kenshin Uesugi             | XXX: Spiked Blade         | XXX: Seven Spirits        | XXX: Barbed Fang          | XXX: Frozen Flame
-      -- Oichi                      | XXX: Cup & Ball           | XXX: Cup & Stone          | XXX: Cup & Iron           | XXX: Cup & Gold
-      -- Okuni                      | XXX: Umbrella             | XXX: Dance Parasol        | XXX: Scomed Moon          | XXX: Raging Sun
-      -- Magoichi Saika             | XXX: Musket               | XXX: Silver Trigger       | XXX: Thunder Thrower      | XXX: Marksman's Pride
-      -- Shingen Takeda             | XXX: War Fan              | XXX: Takeda Fan           | XXX: Pressed Element      | XXX: Heaven's Sign
-      -- Masamune Date              | XXX: Blade & Pistol       | XXX: Edge & Powder        | XXX: Metal & Fire         | XXX: Manhunters
-      -- Nō                         | XXX: Hand Claw            | XXX: Spider Sting         | XXX: Scorpion Tail        | XXX: Delicious Venom
-      -- Hanzō Hattori              | XXX: Scythe               | XXX: Flash Cutter         | XXX: Shadow Fang          | XXX: Chained Dragon
-      -- Ranmaru Mori               | XXX: Long Sword           | XXX: Brave Metal          | XXX: Storm Blade          | XXX: Iron Vengeance
-      -- Hideyoshi Toyotomi         | XXX: Triple Staff         | XXX: Painful Triad        | XXX: Monster Bones        | XXX: Simian Sansetsu
-      -- Tadakatsu Honda            | XXX: Great Spear          | XXX: Tiger Slayer         | XXX: War Trident          | XXX: Tonbo-giri
-      -- Ina                        | XXX: Long Bow             | XXX: Bladed Bow           | XXX: Wind Rider           | XXX: Colled Viper
-      -- Ieyasu Tokugawa            | XXX: Cannon Spear         | XXX: Fuse Pike            | XXX: Boom Blade           | XXX: Quake Maker
-      -- Mitsunari Ishida           | XXX: Folding Fan          | XXX: Fuji's Grace         | XXX: Open Valor           | XXX: Golden Frill
-      -- Nagamasa Azai              | XXX: Lance                | XXX: Knight's Staff       | XXX: Impaler              | XXX: King's Honor
-      -- Sakon Shima                | XXX: Broadsword           | XXX: Machete              | XXX: Body Cleaver         | XXX: Wrecking Blade
-      -- Yoshihiro Shimazu          | XXX: War Hammer           | XXX: Giant's Mallet       | XXX: Bone Grinder         | XXX: Beast Crusher
-      -- Ginchiyo Tachibana         | XXX: Serrate Blade        | XXX: Lighting Sword       | XXX: Thunder's Roar       | XXX: Heaven's Bite
-      -- Kanetsugu Naoe             | XXX: Sword & Charms       | XXX: Metal & Magic        | XXX: Sacred Arms          | XXX: Evil's Bane
-      -- Nene                       | XXX: Flying Swords        | XXX: Kunoichi Blades      | XXX: Tempered Windg       | XXX: Devil Feathers
-      -- Kotarō Fūma                | XXX: Gauntlet             | XXX: Chaos Guards         | XXX: Demon Claws          | XXX: Thorns of Peril
+      -- Yukimura Sanada            | 000: Cross Spear          | 001: Lunar Spear          | 002: Crimson Fang         | 003: Dragon's Tail        | 004: Tiger's Blood
+      -- Keiji Maeda                | 005: Double Pike          | 006: Snake Tongue         | 007: Ogre Horn            | 008: Divine Mandible      | 009: Winged Serpent
+      -- Nobunaga Oda               | 010: King's Sword         | 011: King's Rage          | 012: Demon's Slayer       | 013: Demon Regalla        | 014: Muramasa
+      -- Mistuhide Akechi           | 015: Katana               | 016: Masterpiece          | 017: Hallowed Edge        | 018: Gilded Talon         | 019: Liberator
+      -- Kenshin Uesugi             | 020: Spiked Blade         | 021: Seven Spirits        | 022: Barbed Fang          | 023: Frozen Flame         | 024: Bishamonten's Fury
+      -- Oichi                      | 025: Cup & Ball           | 026: Cup & Stone          | 027: Cup & Iron           | 028: Cup & Gold           | 029: Golden Grail
+      -- Okuni                      | 030: Umbrella             | 031: Dance Parasol        | 032: Scomed Moon          | 033: Raging Sun           | 034: Heavenly Flower
+      -- Magoichi Saika             | 035: Musket               | 036: Silver Trigger       | 037: Thunder Thrower      | 038: Marksman's Pride     | 039: Sengoku Spear
+      -- Shingen Takeda             | 040: War Fan              | 041: Takeda Fan           | 042: Pressed Element      | 043: Heaven's Sign        | 044: Fūrin Kazan
+      -- Masamune Date              | 045: Blade & Pistol       | 046: Edge & Powder        | 047: Metal & Fire         | 048: Manhunters           | 049: Hell's Dragons
+      -- Nō                         | 050: Hand Claw            | 051: Spider Sting         | 052: Scorpion Tail        | 053: Delicious Venom      | 054: Blood Viper
+      -- Hanzō Hattori              | 055: Scythe               | 056: Flash Cutter         | 057: Shadow Fang          | 058: Chained Dragon       | 059: Sudden Death
+      -- Ranmaru Mori               | 060: Long Sword           | 061: Brave Metal          | 062: Storm Blade          | 063: Iron Vengeance       | 064: Prodigious Brand
+      -- Hideyoshi Toyotomi         | 065: Triple Staff         | 066: Painful Triad        | 067: Monster Bones        | 068: Simian Sansetsu      | 069: Mighty Claw
+      -- Tadakatsu Honda            | 070: Great Spear          | 071: Tiger Slayer         | 072: War Trident          | 073: Tonbo-giri           | 074: Demon's Tongue
+      -- Ina                        | 075: Long Bow             | 076: Bladed Bow           | 077: Wind Rider           | 078: Colled Viper         | 079: Celestial Archer
+      -- Ieyasu Tokugawa            | 080: Cannon Spear         | 081: Fuse Pike            | 082: Boom Blade           | 083: Quake Maker          | 084: Earth Render
+      -- Mitsunari Ishida           | 085: Folding Fan          | 086: Fuji's Grace         | 087: Open Valor           | 088: Golden Frill         | 089: Heaven's Bliss
+      -- Nagamasa Azai              | 090: Lance                | 091: Knight's Staff       | 092: Impaler              | 093: King's Honor         | 094: Oichi's Faith
+      -- Sakon Shima                | 095: Broadsword           | 096: Machete              | 097: Body Cleaver         | 098: Wrecking Blade       | 099: Fiery Destruction
+      -- Yoshihiro Shimazu          | 100: War Hammer           | 101: Giant's Mallet       | 102: Bone Grinder         | 103: Beast Crusher        | 104: Disintegrater
+      -- Ginchiyo Tachibana         | 105: Serrate Blade        | 106: Lighting Sword       | 107: Thunder's Roar       | 108: Heaven's Bite        | 109: Raging Tempest
+      -- Kanetsugu Naoe             | 110: Sword & Charms       | 111: Metal & Magic        | 112: Sacred Arms          | 113: Evil's Bane          | 114: Truth & Honor
+      -- Nene                       | 115: Flying Swords        | 116: Kunoichi Blades      | 117: Tempered Windg       | 118: Devil Feathers       | 119: Soaring Steel
+      -- Kotarō Fūma                | 120: Gauntlet             | 121: Chaos Guards         | 122: Demon Claws          | 123: Thorns of Peril      | 124: Infernal Fists
       -- Musashi Miyamoto           | 125: Twin Blades          | 126: Rage & Desire        | 127: Skill & Finesse      | 128: Mastery & Vision     | 129: Courage & Conviction
       -- Toshiie Maeda              | 130: Training Blades      | 131: Strength & Loyalty   | 132: Valor & Trust        | 133: Dragon's Bite        | 134: Katsuie's Pride
       -- Motochika Chōsokabe        | 135: Shamisen             | 136: Tsugaru-jamisen      | 137: Silken Strings       | 138: Golden Ginkgo        | 139: Faltal Echo
