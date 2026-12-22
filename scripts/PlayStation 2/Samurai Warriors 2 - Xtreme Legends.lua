@@ -7,7 +7,7 @@
 -- SPDX-License-Identifier | MIT
 -- Game                    | Samurai Warriors 2 - Xtreme Legends
 -- Platform                | PlayStation 2
--- Version                 | SLUS-21462
+-- Version                 | SLUS-21726
 -- Description             | All officers and bodyguards tables.
 ------------------------------------------------------------------------------------------------------------------------
 
